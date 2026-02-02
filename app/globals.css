@@ -1,0 +1,84 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Russo+One&family=Inter:wght@300;400;500;600;700&display=swap');
+
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Inter', sans-serif;
+  background: #020617;
+  color: #e2e8f0;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: #020617; }
+::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 4px; }
+
+@layer components {
+  .btn-glow {
+    @apply relative inline-flex items-center gap-2.5 bg-brand-600 text-white font-semibold
+           rounded-xl cursor-pointer transition-all duration-300 border-none;
+    padding: 14px 32px;
+    font-size: 15px;
+    box-shadow: 0 0 20px rgba(37,99,235,0.4), 0 0 60px rgba(37,99,235,0.15);
+  }
+  .btn-glow:hover {
+    @apply bg-brand-500;
+    transform: translateY(-2px);
+    box-shadow: 0 0 30px rgba(59,130,246,0.6), 0 0 80px rgba(59,130,246,0.25);
+  }
+  .btn-outline {
+    @apply inline-flex items-center gap-2.5 bg-transparent text-brand-300 font-semibold
+           rounded-xl cursor-pointer transition-all duration-300;
+    padding: 14px 32px; font-size: 15px;
+    border: 1.5px solid rgba(147,197,253,0.3);
+  }
+  .btn-outline:hover {
+    @apply bg-brand-600/10;
+    border-color: rgba(147,197,253,0.6);
+    transform: translateY(-2px);
+  }
+  .glass-nav {
+    @apply fixed top-0 left-0 right-0 z-50 transition-shadow duration-300;
+    backdrop-filter: blur(20px) saturate(1.8);
+    background: rgba(2,6,23,0.8);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  .card-dark {
+    @apply relative overflow-hidden transition-all duration-500;
+    background: #0f172a;
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 20px;
+  }
+  .card-dark:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 60px rgba(37,99,235,0.1);
+    border-color: rgba(59,130,246,0.2);
+  }
+  .form-input {
+    @apply w-full text-slate-200 outline-none transition-all duration-300;
+    background: rgba(15,23,42,0.8);
+    border: 1.5px solid rgba(255,255,255,0.08);
+    border-radius: 12px; padding: 14px 18px; font-size: 15px;
+  }
+  .form-input:focus {
+    @apply border-brand-500;
+    box-shadow: 0 0 0 3px rgba(59,130,246,0.15);
+  }
+  .form-input::placeholder { @apply text-slate-600; }
+}
+
+.grid-pattern {
+  background-image:
+    linear-gradient(rgba(59,130,246,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(59,130,246,0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+.animate-float { animation: float 3s ease-in-out infinite; }
